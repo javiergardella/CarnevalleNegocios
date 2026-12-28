@@ -2,8 +2,8 @@ import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Subscription } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { EMPTY, Subscription } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 import { BRANDING, whatsappUrl } from '../branding';
 import { Listing } from '../catalog/catalog.models';
 import { CatalogService } from '../catalog/catalog.service';
@@ -55,14 +55,16 @@ export class ListingDetailComponent implements OnInit, OnDestroy {
         this.listing.set(null);
         this.notFound.set(false);
         this.photoIndex.set(0);
-        return this.catalog.getListing(Number(params.get('id')));
+        return this.catalog.getListing(Number(params.get('id'))).pipe(
+          catchError(() => {
+            this.notFound.set(true);
+            return EMPTY;
+          })
+        );
       })
-    ).subscribe({
-      next: listing => {
-        this.listing.set(listing);
-        this.title.setTitle(`${listing.title} · ${BRANDING.name}`);
-      },
-      error: () => this.notFound.set(true)
+    ).subscribe(listing => {
+      this.listing.set(listing);
+      this.title.setTitle(`${listing.title} · ${BRANDING.name}`);
     });
   }
 

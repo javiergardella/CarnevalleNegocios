@@ -52,7 +52,7 @@ public partial class ListingPages : IEndpointGroup
             AppendMeta(tags, "name", "twitter:card", "summary_large_image");
         }
 
-        var html = TitleTag().Replace(index, $"<title>{WebUtility.HtmlEncode(title)}</title>", 1);
+        var html = TitleTag().Replace(index, _ => $"<title>{WebUtility.HtmlEncode(title)}</title>", 1);
         var head = html.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
 
         html = head < 0 ? tags + html : html.Insert(head, tags.ToString());
