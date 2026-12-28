@@ -10,7 +10,7 @@ namespace CarnevalleNegocios.Web.Endpoints;
 public partial class ListingPages : IEndpointGroup
 {
     public const string PublicUrlSetting = "App:PublicUrl";
-    public const string SiteName = "Carnevalle Negocios";
+    public const string SiteName = "Daniel Carnevale Negocios";
 
     public static string? RoutePrefix => "/publicaciones";
 

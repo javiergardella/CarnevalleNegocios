@@ -9,7 +9,7 @@ Este documento es el contexto que necesita un asistente de IA (Claude Code, Copi
 
 ## 1. Qué es
 
-Sitio web de Daniel Antonio Carnevalle: publica propiedades, hacienda, vehículos y maquinaria. No vende en línea; genera consultas por WhatsApp y por formulario. Un solo sitio con dos layouts: público (sin login) y administración (bajo `/admin`, con login).
+Sitio web de Daniel Antonio Carnevale: publica propiedades, hacienda, vehículos y maquinaria. No vende en línea; genera consultas por WhatsApp y por formulario. Un solo sitio con dos layouts: público (sin login) y administración (bajo `/admin`, con login).
 
 Nació de la plantilla BaseApp, derivada del template oficial de Jason Taylor ([jasontaylordev/CleanArchitecture](https://github.com/jasontaylordev/CleanArchitecture), `dotnet new ca-sln`), con un sistema de permisos granulares. Los módulos de ejemplo de la plantilla (SampleItems, Todo, Weather, Counter) se eliminaron del frontend y del backend el 2026-12-28 (migración `RemoveSamples`).
 
@@ -77,7 +77,7 @@ CarnevalleNegocios/
         src/public.scss                           sitio público: portada con foto, rubros con foto, tarjetas, franja de contacto (serif Young Serif) y pantallas del catálogo
         src/palette.scss                          paleta verde/marrón (tema claro por defecto y oscuro)
         src/assets/site/                          fotos de portada y de rubros (rubro-<slug>.jpg), favicon.svg, CREDITS.md
-        src/app/shared/brand-mark.component.ts    isotipo CN (app-brand-mark)
+        src/app/shared/brand-mark.component.ts    isotipo DC (app-brand-mark)
     AppHost/         Aspire: define recursos (SQL, Web) y el target Azure Container Apps.
     ServiceDefaults/ Telemetría, health checks.
   tests/

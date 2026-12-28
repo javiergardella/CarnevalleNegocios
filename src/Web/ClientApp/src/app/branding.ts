@@ -12,7 +12,7 @@ export interface Branding {
 }
 
 export const BRANDING: Branding = {
-  name: 'Carnevalle Negocios',
+  name: 'Daniel Carnevale Negocios',
   logoUrl: null,
   contact: {
     phone: '+54 9 2342 41-1355',
