@@ -1,0 +1,172 @@
+<div class="page-header">
+  <hgroup>
+    <h1>{{ 'adminListings.title' | translate }}</h1>
+    <p>{{ 'adminListings.description' | translate }}</p>
+  </hgroup>
+  <div class="toolbar">
+    <button class="icon-btn" [attr.aria-label]="'adminListings.new' | translate" [attr.title]="'adminListings.new' | translate" (click)="showNewDialog()"><lucide-icon name="plus" [size]="20" [strokeWidth]="2" /></button>
+  </div>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="listings()"
+  [actions]="actions"
+  [options]="tableOptions"
+  [exportTitle]="'adminListings.title' | translate"
+  (action)="onAction($event)" />
+
+<dialog #editDialog>
+  <article class="dialog-wide">
+    <header>
+      <h3>{{ (isEditing ? 'adminListings.edit' : 'adminListings.new') | translate }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeEditDialog()"></button>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <label for="title">{{ 'adminListings.titleLabel' | translate }}</label>
+      <input type="text" id="title" formControlName="title" [appInvalid]="form.get('title')" maxlength="150" />
+      <app-field-error [control]="form.get('title')" />
+
+      <div class="form-grid">
+        <div>
+          <label for="categoryId">{{ 'catalog.category' | translate }}</label>
+          <select id="categoryId" formControlName="categoryId" [appInvalid]="form.get('categoryId')" (change)="changeCategory()">
+            <option [ngValue]="null">{{ 'adminListings.chooseCategory' | translate }}</option>
+            @for (category of categories(); track category.id) {
+              <option [ngValue]="category.id">{{ category.name }}</option>
+            }
+          </select>
+          <app-field-error [control]="form.get('categoryId')" />
+        </div>
+        <div>
+          <label for="location">{{ 'catalog.location' | translate }}</label>
+          <input type="text" id="location" formControlName="location" [appInvalid]="form.get('location')" maxlength="150" />
+          <app-field-error [control]="form.get('location')" />
+        </div>
+      </div>
+
+      <div class="importes-grid">
+        <div>
+          <label for="price">{{ 'catalog.price' | translate }}</label>
+          <input type="number" id="price" formControlName="price" [appInvalid]="form.get('price')" min="0" step="1" [placeholder]="'catalog.priceOnRequest' | translate" />
+          <app-field-error [control]="form.get('price')" />
+        </div>
+        <div>
+          <label for="currency">{{ 'adminListings.currency' | translate }}</label>
+          <select id="currency" formControlName="currency">
+            @for (currency of currencies; track currency) {
+              <option [value]="currency">{{ currency }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label for="priceNote">{{ 'adminListings.priceNote' | translate }}</label>
+          <input type="text" id="priceNote" formControlName="priceNote" [appInvalid]="form.get('priceNote')" maxlength="60" [placeholder]="'adminListings.priceNotePlaceholder' | translate" />
+          <app-field-error [control]="form.get('priceNote')" />
+        </div>
+        <div>
+          <label for="status">{{ 'adminListings.status' | translate }}</label>
+          <select id="status" formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ 'adminListings.statuses.' + status | translate }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" formControlName="isFeatured" />
+        {{ 'adminListings.featuredLabel' | translate }}
+      </label>
+
+      <label for="description">{{ 'listing.description' | translate }}</label>
+      <textarea id="description" formControlName="description" [appInvalid]="form.get('description')" rows="4" maxlength="4000"></textarea>
+      <app-field-error [control]="form.get('description')" />
+
+      @if (editorAttributes().length) {
+        <h4>{{ 'listing.details' | translate }}</h4>
+        <div class="form-grid" formGroupName="attributes">
+          @for (attribute of editorAttributes(); track attribute.id) {
+            <div>
+              <label [for]="'attribute-' + attribute.id">
+                {{ attribute.name }}
+                @if (attribute.unit) {
+                  <small>({{ attribute.unit }})</small>
+                }
+              </label>
+              @switch (attribute.type) {
+                @case ('select') {
+                  <select [id]="'attribute-' + attribute.id" [formControlName]="'' + attribute.id">
+                    <option value="">{{ 'adminListings.notSet' | translate }}</option>
+                    @for (option of attribute.options; track option) {
+                      <option [value]="option">{{ option }}</option>
+                    }
+                  </select>
+                }
+                @case ('boolean') {
+                  <select [id]="'attribute-' + attribute.id" [formControlName]="'' + attribute.id">
+                    <option value="">{{ 'adminListings.notSet' | translate }}</option>
+                    <option value="true">{{ 'common.yes' | translate }}</option>
+                    <option value="false">{{ 'common.no' | translate }}</option>
+                  </select>
+                }
+                @case ('number') {
+                  <input type="number" [id]="'attribute-' + attribute.id" [formControlName]="'' + attribute.id" />
+                }
+                @default {
+                  <input type="text" [id]="'attribute-' + attribute.id" [formControlName]="'' + attribute.id" maxlength="200" />
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (isEditing) {
+        <h4>{{ 'adminListings.photos' | translate }}</h4>
+        <p class="muted">{{ 'adminListings.photosHelp' | translate }}</p>
+        @if (photos().length) {
+          <div class="photo-manager">
+            @for (photo of photos(); track photo.id; let index = $index) {
+              <figure [class.cover]="index === 0">
+                <img [src]="photo.thumbnailUrl" alt="" />
+                @if (index === 0) {
+                  <figcaption>{{ 'adminListings.cover' | translate }}</figcaption>
+                }
+                <div class="photo-actions">
+                  <button type="button" class="icon-btn" [disabled]="index === 0" [attr.title]="'adminListings.makeCover' | translate" [attr.aria-label]="'adminListings.makeCover' | translate" (click)="movePhoto(index, 0)"><lucide-icon name="star" [size]="16" [strokeWidth]="2" /></button>
+                  <button type="button" class="icon-btn" [disabled]="index === 0" [attr.title]="'adminListings.moveLeft' | translate" [attr.aria-label]="'adminListings.moveLeft' | translate" (click)="movePhoto(index, index - 1)"><lucide-icon name="arrow-left" [size]="16" [strokeWidth]="2" /></button>
+                  <button type="button" class="icon-btn" [disabled]="index === photos().length - 1" [attr.title]="'adminListings.moveRight' | translate" [attr.aria-label]="'adminListings.moveRight' | translate" (click)="movePhoto(index, index + 1)"><lucide-icon name="arrow-right" [size]="16" [strokeWidth]="2" /></button>
+                  <button type="button" class="icon-btn" [attr.title]="'common.delete' | translate" [attr.aria-label]="'common.delete' | translate" (click)="deletePhoto(photo)"><lucide-icon name="trash-2" [size]="16" [strokeWidth]="2" /></button>
+                </div>
+              </figure>
+            }
+          </div>
+        }
+        <input #fileInput type="file" accept="image/*" multiple [disabled]="uploading()" [attr.aria-label]="'adminListings.addPhotos' | translate" (change)="uploadPhotos($event)" />
+      }
+
+      @for (message of generalErrors(); track message) {
+        <small class="field-error">{{ message }}</small>
+      }
+      <footer>
+        <button type="button" class="secondary" (click)="closeEditDialog()">{{ 'common.close' | translate }}</button>
+        <button type="submit">{{ (isEditing ? 'common.update' : 'common.create') | translate }}</button>
+      </footer>
+    </form>
+  </article>
+</dialog>
+
+<dialog #deleteDialog>
+  <article>
+    <header>
+      <h3>{{ 'common.deleteConfirm' | translate: { name: selected()?.title } }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDeleteDialog()"></button>
+    </header>
+    <p>{{ 'common.cannotUndo' | translate }}</p>
+    <footer>
+      <button class="secondary" (click)="closeDeleteDialog()">{{ 'common.cancel' | translate }}</button>
+      <button class="danger" (click)="deleteConfirmed()">{{ 'common.delete' | translate }}</button>
+    </footer>
+  </article>
+</dialog>

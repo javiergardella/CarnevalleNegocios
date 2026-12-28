@@ -1,0 +1,181 @@
+$green: #2f6b3a;
+$green-dark: #245530;
+$green-deep: #1f3d2a;
+$brown: #7a5230;
+$brown-dark: #5f3f24;
+$cream: #f7f3ea;
+$ink: #2b2118;
+
+@mixin light-palette {
+  --pico-background-color: #{$cream};
+  --pico-color: #3b3026;
+  --pico-text-selection-color: #{rgba($green, 0.25)};
+  --pico-muted-color: #766a5c;
+  --pico-muted-border-color: #e4dccb;
+  --pico-primary: #{$green};
+  --pico-primary-background: #{$green};
+  --pico-primary-border: #{$green};
+  --pico-primary-underline: #{rgba($green, 0.5)};
+  --pico-primary-hover: #{$green-dark};
+  --pico-primary-hover-background: #{$green-dark};
+  --pico-primary-hover-border: #{$green-dark};
+  --pico-primary-hover-underline: #{$green-dark};
+  --pico-primary-focus: #{rgba($green, 0.16)};
+  --pico-primary-inverse: #fff;
+  --pico-secondary: #{$brown};
+  --pico-secondary-background: #{$brown};
+  --pico-secondary-border: #{$brown};
+  --pico-secondary-underline: #{rgba($brown, 0.5)};
+  --pico-secondary-hover: #{$brown-dark};
+  --pico-secondary-hover-background: #{$brown-dark};
+  --pico-secondary-hover-border: #{$brown-dark};
+  --pico-secondary-hover-underline: #{$brown-dark};
+  --pico-secondary-focus: #{rgba($brown, 0.16)};
+  --pico-secondary-inverse: #fff;
+  --pico-contrast: #{$ink};
+  --pico-contrast-background: #{$ink};
+  --pico-contrast-border: #{$ink};
+  --pico-contrast-hover: #000;
+  --pico-contrast-hover-background: #000;
+  --pico-contrast-hover-border: #000;
+  --pico-contrast-inverse: #{$cream};
+  --pico-h1-color: #{$ink};
+  --pico-h2-color: #{$ink};
+  --pico-h3-color: #{$ink};
+  --pico-h4-color: #3b3026;
+  --pico-h5-color: #3b3026;
+  --pico-h6-color: #3b3026;
+  --pico-card-background-color: #fff;
+  --pico-card-border-color: #e4dccb;
+  --pico-card-sectioning-background-color: #fbf8f1;
+  --pico-form-element-background-color: #fff;
+  --pico-form-element-selected-background-color: #ece5d5;
+  --pico-form-element-border-color: #d5cbb6;
+  --pico-form-element-color: #{$ink};
+  --pico-form-element-placeholder-color: #9a8f80;
+  --pico-form-element-active-background-color: #fff;
+  --pico-form-element-active-border-color: #{$green};
+  --pico-form-element-focus-color: #{$green};
+  --pico-form-element-disabled-background-color: #ece5d5;
+  --pico-switch-background-color: #cfc5b0;
+  --pico-switch-checked-background-color: #{$green};
+  --pico-dropdown-background-color: #fff;
+  --pico-dropdown-border-color: #e4dccb;
+  --pico-dropdown-color: #3b3026;
+  --pico-dropdown-hover-background-color: #f1ebdd;
+  --pico-table-border-color: #e4dccb;
+  --pico-table-row-stripped-background-color: #{rgba($brown, 0.05)};
+  --pico-code-background-color: #efe9db;
+  --pico-code-color: #5c5245;
+  --pico-progress-background-color: #e4dccb;
+  --pico-progress-color: #{$green};
+  color-scheme: light;
+}
+
+@mixin dark-palette {
+  --pico-background-color: #151a14;
+  --pico-color: #d9d4c7;
+  --pico-text-selection-color: rgba(127, 191, 122, 0.25);
+  --pico-muted-color: #9a9486;
+  --pico-muted-border-color: #2a3127;
+  --pico-primary: #8cc487;
+  --pico-primary-background: #3e8048;
+  --pico-primary-border: #3e8048;
+  --pico-primary-underline: rgba(140, 196, 135, 0.5);
+  --pico-primary-hover: #a6d6a1;
+  --pico-primary-hover-background: #4a9455;
+  --pico-primary-hover-border: #4a9455;
+  --pico-primary-hover-underline: #a6d6a1;
+  --pico-primary-focus: rgba(140, 196, 135, 0.22);
+  --pico-primary-inverse: #fff;
+  --pico-secondary: #cfa77e;
+  --pico-secondary-background: #{$brown};
+  --pico-secondary-border: #{$brown};
+  --pico-secondary-underline: rgba(207, 167, 126, 0.5);
+  --pico-secondary-hover: #e0bd98;
+  --pico-secondary-hover-background: #8d6240;
+  --pico-secondary-hover-border: #8d6240;
+  --pico-secondary-hover-underline: #e0bd98;
+  --pico-secondary-focus: rgba(207, 167, 126, 0.22);
+  --pico-secondary-inverse: #fff;
+  --pico-contrast: #f2ede0;
+  --pico-contrast-background: #f2ede0;
+  --pico-contrast-border: #f2ede0;
+  --pico-contrast-hover: #fff;
+  --pico-contrast-hover-background: #fff;
+  --pico-contrast-hover-border: #fff;
+  --pico-contrast-inverse: #151a14;
+  --pico-h1-color: #f2ede0;
+  --pico-h2-color: #f2ede0;
+  --pico-h3-color: #f2ede0;
+  --pico-h4-color: #e3ddcf;
+  --pico-h5-color: #e3ddcf;
+  --pico-h6-color: #e3ddcf;
+  --pico-card-background-color: #1c221b;
+  --pico-card-border-color: #2a3127;
+  --pico-card-sectioning-background-color: #20271f;
+  --pico-form-element-background-color: #1a2019;
+  --pico-form-element-selected-background-color: #2a3127;
+  --pico-form-element-border-color: #364033;
+  --pico-form-element-color: #f2ede0;
+  --pico-form-element-placeholder-color: #7f7a6e;
+  --pico-form-element-active-background-color: #1a2019;
+  --pico-form-element-active-border-color: #8cc487;
+  --pico-form-element-focus-color: #8cc487;
+  --pico-form-element-disabled-background-color: #2a3127;
+  --pico-switch-background-color: #364033;
+  --pico-switch-checked-background-color: #3e8048;
+  --pico-dropdown-background-color: #1c221b;
+  --pico-dropdown-border-color: #2a3127;
+  --pico-dropdown-color: #d9d4c7;
+  --pico-dropdown-hover-background-color: #262e24;
+  --pico-table-border-color: #2a3127;
+  --pico-table-row-stripped-background-color: rgba(207, 167, 126, 0.05);
+  --pico-code-background-color: #20271f;
+  --pico-code-color: #b5b0a3;
+  --pico-progress-background-color: #2a3127;
+  --pico-progress-color: #8cc487;
+  color-scheme: dark;
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+  @include light-palette;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-palette;
+  }
+}
+
+[data-theme="dark"] {
+  @include dark-palette;
+}
+
+.public-footer {
+  --pico-color: #e9e2d0;
+  --pico-contrast: #{$cream};
+  --pico-muted-color: #b9c4b2;
+  --pico-muted-border-color: rgba(255, 255, 255, 0.14);
+  --pico-primary: #cfe3b8;
+  --pico-primary-hover: #fff;
+  --pico-primary-background: #8a5e38;
+  --pico-primary-border: #8a5e38;
+  --pico-primary-hover-background: #9b6c43;
+  --pico-primary-hover-border: #9b6c43;
+  --pico-primary-focus: rgba(207, 227, 184, 0.25);
+  --pico-form-element-background-color: rgba(255, 255, 255, 0.1);
+  --pico-form-element-border-color: rgba(255, 255, 255, 0.25);
+  --pico-form-element-color: #fff;
+  --pico-form-element-placeholder-color: #c3cdbc;
+  --pico-form-element-active-background-color: rgba(255, 255, 255, 0.16);
+  --pico-form-element-active-border-color: #cfe3b8;
+  --pico-form-element-focus-color: rgba(207, 227, 184, 0.35);
+  background: $green-deep;
+  color: var(--pico-color);
+}
+
+.public-footer {
+  border-top-color: transparent;
+}

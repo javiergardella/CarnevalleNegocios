@@ -1,0 +1,106 @@
+<div class="public-container detail">
+  @if (listing(); as item) {
+    <nav class="breadcrumb" [attr.aria-label]="'listing.breadcrumb' | translate">
+      <a [routerLink]="['/']">{{ 'public.home' | translate }}</a>
+      <span>/</span>
+      <a [routerLink]="['/publicaciones']" [queryParams]="{ category: item.categorySlug }">{{ item.categoryName }}</a>
+    </nav>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <div class="gallery">
+          <div class="gallery-main">
+            @if (currentPhoto(); as photo) {
+              <img [src]="photo.mediumUrl" [alt]="item.title" />
+              @if (item.photos.length > 1) {
+                <button type="button" class="gallery-nav gallery-prev" [attr.aria-label]="'listing.previousPhoto' | translate" (click)="showPhoto(photoIndex() - 1)">
+                  <lucide-icon name="chevron-left" [size]="22" [strokeWidth]="2" />
+                </button>
+                <button type="button" class="gallery-nav gallery-next" [attr.aria-label]="'listing.nextPhoto' | translate" (click)="showPhoto(photoIndex() + 1)">
+                  <lucide-icon name="chevron-right" [size]="22" [strokeWidth]="2" />
+                </button>
+                <span class="gallery-count">{{ photoIndex() + 1 }} / {{ item.photos.length }}</span>
+              }
+            } @else {
+              <span class="listing-card-empty"><lucide-icon name="image" [size]="56" [strokeWidth]="1.5" /></span>
+            }
+          </div>
+          @if (item.photos.length > 1) {
+            <div class="gallery-thumbs">
+              @for (photo of item.photos; track photo.id; let index = $index) {
+                <button type="button" [class.active]="index === photoIndex()" [attr.aria-label]="'listing.photo' | translate: { number: index + 1 }" (click)="showPhoto(index)">
+                  <img [src]="photo.thumbnailUrl" alt="" loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="detail-heading">
+          <div>
+            <span class="listing-badge static">{{ item.categoryName }}</span>
+            <h1>{{ item.title }}</h1>
+            <p class="listing-location">
+              <lucide-icon name="map-pin" [size]="16" [strokeWidth]="2" />
+              <span>{{ item.location }}</span>
+            </p>
+          </div>
+          <button type="button" class="icon-btn" [attr.aria-label]="'listing.share' | translate" [attr.title]="'listing.share' | translate" (click)="share()">
+            <lucide-icon name="share-2" [size]="20" [strokeWidth]="2" />
+          </button>
+        </div>
+
+        @if (item.attributes.length) {
+          <h2>{{ 'listing.details' | translate }}</h2>
+          <dl class="attribute-list">
+            @for (attribute of item.attributes; track attribute.attributeId) {
+              <div>
+                <dt>{{ attribute.name }}</dt>
+                <dd><app-attribute-value [attribute]="attribute" /></dd>
+              </div>
+            }
+          </dl>
+        }
+
+        @if (item.description) {
+          <h2>{{ 'listing.description' | translate }}</h2>
+          <p class="detail-description">{{ item.description }}</p>
+        }
+      </div>
+
+      <aside class="detail-side">
+        <article class="contact-box">
+          <p class="listing-price large">
+            @if (item | price; as price) {
+              <strong>{{ price }}</strong>
+              @if (item.priceNote) {
+                <small>{{ item.priceNote }}</small>
+              }
+            } @else {
+              <strong>{{ 'catalog.priceOnRequest' | translate }}</strong>
+            }
+          </p>
+          <a role="button" class="btn-whatsapp" [href]="whatsappLink" target="_blank" rel="noopener">
+            <app-whatsapp-icon [size]="18" />
+            {{ 'listing.askByWhatsapp' | translate }}
+          </a>
+          <a role="button" class="secondary" [href]="phoneLink">
+            <lucide-icon name="phone" [size]="18" [strokeWidth]="2" />
+            {{ branding.contact.phone }}
+          </a>
+          <hr />
+          <h3>{{ 'listing.leaveInquiry' | translate }}</h3>
+          <app-inquiry-form [listingId]="item.id" [defaultMessage]="inquiryMessage" />
+        </article>
+      </aside>
+    </div>
+  } @else if (notFound()) {
+    <article class="empty-state">
+      <lucide-icon name="search" [size]="36" [strokeWidth]="1.5" />
+      <p>{{ 'listing.notFound' | translate }}</p>
+      <a role="button" class="secondary" [routerLink]="['/publicaciones']">{{ 'home.viewAll' | translate }}</a>
+    </article>
+  } @else {
+    <p class="muted" aria-busy="true">{{ 'common.loading' | translate }}</p>
+  }
+</div>

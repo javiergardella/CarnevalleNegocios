@@ -1,0 +1,77 @@
+<header class="public-header" [class.over-hero]="isHome() && !scrolled()" [class.at-home]="isHome()">
+  <div class="public-container public-header-inner">
+    <a class="public-brand" [routerLink]="['/']">
+      @if (branding.logoUrl) {
+        <img [src]="branding.logoUrl" [alt]="branding.name" />
+      } @else {
+        <app-brand-mark [size]="34" />
+      }
+      <span>{{ branding.name }}</span>
+    </a>
+    @if (!isHome()) {
+      <form class="public-search" role="search" [formGroup]="searchForm" (ngSubmit)="search()">
+        <input type="search" formControlName="q" [placeholder]="'public.searchPlaceholder' | translate" [attr.aria-label]="'public.search' | translate" />
+        <button type="submit" [attr.aria-label]="'public.search' | translate">
+          <lucide-icon name="search" [size]="18" [strokeWidth]="2" />
+        </button>
+      </form>
+    }
+    <nav class="public-nav">
+      <a [routerLink]="['/publicaciones']" routerLinkActive="active">{{ 'public.listings' | translate }}</a>
+      <a [routerLink]="['/contacto']" routerLinkActive="active">{{ 'public.contact' | translate }}</a>
+    </nav>
+    <div class="public-header-tools">
+      <app-theme-toggle />
+      @if (currentUser()) {
+        <a class="icon-btn" [routerLink]="['/admin']" [attr.title]="'public.administration' | translate" [attr.aria-label]="'public.administration' | translate">
+          <lucide-icon name="layout-dashboard" [size]="20" [strokeWidth]="2" />
+        </a>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="public-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="public-footer">
+  <div class="public-container public-footer-inner">
+    <div class="public-footer-brand">
+      <app-brand-mark [size]="44" />
+      <strong>{{ branding.name }}</strong>
+      <p>{{ 'public.tagline' | translate }}</p>
+    </div>
+    <div>
+      <strong>{{ 'public.contact' | translate }}</strong>
+      <ul>
+        <li><lucide-icon name="phone" [size]="16" [strokeWidth]="2" /> <a [href]="phoneLink">{{ branding.contact.phone }}</a></li>
+        <li><lucide-icon name="mail" [size]="16" [strokeWidth]="2" /> <a [href]="'mailto:' + branding.contact.email">{{ branding.contact.email }}</a></li>
+        <li><lucide-icon name="map-pin" [size]="16" [strokeWidth]="2" /> <span>{{ branding.contact.address }}</span></li>
+      </ul>
+    </div>
+    <div>
+      <strong>{{ 'public.categories' | translate }}</strong>
+      <ul>
+        @for (category of categories(); track category.id) {
+          <li><a [routerLink]="['/publicaciones']" [queryParams]="{ category: category.slug }">{{ category.name }}</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="public-container public-footer-bottom">
+    <small>© {{ year }} {{ branding.name }}</small>
+    <small class="public-footer-links">
+      <span class="language-switch" role="group" [attr.aria-label]="'layout.language' | translate">
+        @for (lang of language.languages; track lang.code) {
+          <button type="button" [class.active]="language.current() === lang.code" [attr.title]="lang.label" (click)="language.use(lang.code)">{{ lang.code }}</button>
+        }
+      </span>
+      <a [routerLink]="['/admin']">{{ 'public.administration' | translate }}</a>
+    </small>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" [href]="whatsappLink" target="_blank" rel="noopener" [attr.aria-label]="'public.whatsapp' | translate" [attr.title]="'public.whatsapp' | translate">
+  <app-whatsapp-icon [size]="26" />
+</a>

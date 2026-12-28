@@ -1,0 +1,298 @@
+{
+  "layout": {
+    "openMenu": "Abrir menú",
+    "collapseMenu": "Contraer menú",
+    "expandMenu": "Expandir menú",
+    "account": "Cuenta",
+    "language": "Idioma",
+    "logIn": "Iniciar sesión",
+    "logOut": "Cerrar sesión",
+    "theme": {
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
+    "viewSite": "Ver sitio"
+  },
+  "sections": {
+    "general": "General",
+    "security": "Seguridad",
+    "catalog": "Catálogo"
+  },
+  "modules": {
+    "roles": "Roles",
+    "users": "Usuarios",
+    "accessControl": "Control de acceso",
+    "listings": "Publicaciones",
+    "categories": "Rubros",
+    "inquiries": "Consultas"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "update": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "none": "Ninguno",
+    "yes": "Sí",
+    "no": "No",
+    "deleteConfirm": "¿Eliminar \"{{name}}\"?",
+    "cannotUndo": "Esta acción no se puede deshacer.",
+    "selectYear": "Seleccione el año",
+    "from": "Desde",
+    "to": "Hasta"
+  },
+  "home": {
+    "title": "Campos, hacienda y maquinaria, con trato directo.",
+    "subtitle": "Mirá las publicaciones de Daniel Carnevalle y consultá por WhatsApp o por teléfono.",
+    "searchPlaceholder": "¿Qué estás buscando? Campo, terneros, camioneta…",
+    "listingCount": "{{count}} publicaciones",
+    "featured": "Publicaciones destacadas",
+    "viewAll": "Ver todas las publicaciones",
+    "trustTitle": "Detrás de cada publicación está Daki.",
+    "trustText": "Daniel Carnevalle atiende cada consulta en persona. Llamalo o escribile: te cuenta lo que no entra en una foto y coordina la visita.",
+    "trustSell": "¿Tenés algo para vender? También lo publica.",
+    "trustWhatsapp": "Escribir por WhatsApp",
+    "trustForm": "Dejar una consulta"
+  },
+  "roles": {
+    "title": "Roles",
+    "description": "Roles y los permisos que otorgan. Los cambios aplican en el próximo inicio de sesión.",
+    "new": "Nuevo rol",
+    "edit": "Modificar rol",
+    "name": "Nombre",
+    "namePlaceholder": "Nombre del rol…",
+    "permissions": "Permisos",
+    "system": "(sistema)",
+    "deleteError": "No se pudo eliminar el rol.",
+    "allPermissions": "Todos"
+  },
+  "users": {
+    "title": "Usuarios",
+    "description": "Usuarios registrados y sus roles. Los cambios aplican en el próximo inicio de sesión.",
+    "new": "Nuevo usuario",
+    "user": "Usuario",
+    "email": "Email",
+    "initialPassword": "Contraseña inicial",
+    "roles": "Roles",
+    "rolesFor": "Roles de {{name}}",
+    "editRoles": "Editar roles",
+    "resetPassword": "Restablecer contraseña",
+    "resetPasswordFor": "Restablecer la contraseña de {{name}}",
+    "newPassword": "Nueva contraseña",
+    "reset": "Restablecer",
+    "disable": "Deshabilitar",
+    "enable": "Habilitar",
+    "disableQuestion": "¿Deshabilitar a {{name}}?",
+    "enableQuestion": "¿Habilitar a {{name}}?",
+    "disableWarning": "El usuario no podrá iniciar sesión y se cerrará cualquier sesión abierta.",
+    "enableInfo": "El usuario podrá volver a iniciar sesión.",
+    "disabled": "(deshabilitado)",
+    "updateError": "No se pudo actualizar el usuario."
+  },
+  "accessControl": {
+    "title": "Control de acceso",
+    "description": "Permisos de cada rol. Los cambios aplican en el próximo inicio de sesión.",
+    "permission": "Permiso",
+    "loadError": "No se pudieron cargar los roles.",
+    "updateError": "No se pudo actualizar el rol."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Contraseña",
+    "logIn": "Iniciar sesión",
+    "invalid": "Email o contraseña inválidos."
+  },
+  "validation": {
+    "required": "Este campo es requerido.",
+    "maxlength": "No puede exceder los {{requiredLength}} caracteres.",
+    "minlength": "Debe tener al menos {{requiredLength}} caracteres.",
+    "min": "El valor mínimo es {{min}}.",
+    "max": "El valor máximo es {{max}}.",
+    "email": "Ingresá un email válido.",
+    "pattern": "El formato no es válido."
+  },
+  "dataTable": {
+    "search": "",
+    "searchPlaceholder": "Buscar…",
+    "lengthMenu": "Mostrar _MENU_ elementos",
+    "info": "De _START_ a _END_ de _TOTAL_ elementos",
+    "infoEmpty": "De 0 a 0 de 0 elementos",
+    "infoFiltered": "(filtrados de _MAX_ elementos totales)",
+    "zeroRecords": "No hay coincidencias",
+    "emptyTable": "No hay datos",
+    "paginate": {
+      "first": "Prim.",
+      "last": "Últ.",
+      "next": "Sig.",
+      "previous": "Ant."
+    },
+    "select": {
+      "rows": {
+        "0": "",
+        "1": "1 fila seleccionada",
+        "_": "%d filas seleccionadas"
+      }
+    },
+    "buttons": {
+      "copy": "Copiar",
+      "excel": "Excel",
+      "pdf": "PDF",
+      "print": "Imprimir"
+    }
+  },
+  "public": {
+    "listings": "Publicaciones",
+    "home": "Inicio",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar publicaciones…",
+    "contact": "Contacto",
+    "categories": "Rubros",
+    "administration": "Administración",
+    "tagline": "Propiedades, hacienda, vehículos y maquinaria.",
+    "whatsapp": "WhatsApp",
+    "whatsappGreeting": "Hola, quisiera hacer una consulta."
+  },
+  "catalog": {
+    "category": "Rubro",
+    "allCategories": "Todos los rubros",
+    "allListings": "Todas las publicaciones",
+    "keywords": "Palabras clave",
+    "location": "Ubicación",
+    "price": "Precio",
+    "priceOnRequest": "Consultar precio",
+    "any": "Cualquiera",
+    "applyFilters": "Aplicar filtros",
+    "clearFilters": "Limpiar filtros",
+    "resultCount": "{{count}} publicaciones",
+    "resultsFor": "resultados para \"{{text}}\"",
+    "noResults": "No hay publicaciones para mostrar.",
+    "sort": "Ordenar",
+    "sorts": {
+      "newest": "Más recientes",
+      "priceAsc": "Menor precio",
+      "priceDesc": "Mayor precio"
+    }
+  },
+  "listing": {
+    "breadcrumb": "Ubicación en el sitio",
+    "details": "Características",
+    "description": "Descripción",
+    "share": "Compartir",
+    "linkCopied": "Enlace copiado.",
+    "previousPhoto": "Foto anterior",
+    "nextPhoto": "Foto siguiente",
+    "photo": "Foto {{number}}",
+    "askByWhatsapp": "Consultar por WhatsApp",
+    "leaveInquiry": "Dejanos tu consulta",
+    "inquiryMessage": "Hola, quisiera más información sobre \"{{title}}\".",
+    "notFound": "La publicación no existe o ya no está disponible."
+  },
+  "inquiry": {
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Email",
+    "message": "Mensaje",
+    "send": "Enviar consulta",
+    "sent": "Recibimos tu consulta. Te vamos a contactar a la brevedad.",
+    "contactRequired": "Ingresá un teléfono o un email para que podamos responderte."
+  },
+  "contact": {
+    "title": "Contacto",
+    "intro": "Escribinos por WhatsApp, llamanos o dejanos tu consulta.",
+    "formTitle": "Dejanos tu consulta"
+  },
+  "adminListings": {
+    "title": "Publicaciones",
+    "description": "Altas, modificaciones, fotos y estado de cada publicación.",
+    "new": "Nueva publicación",
+    "edit": "Modificar publicación",
+    "titleLabel": "Título",
+    "chooseCategory": "Elegí un rubro…",
+    "currency": "Moneda",
+    "priceNote": "Aclaración del precio",
+    "priceNotePlaceholder": "por cabeza, por kilo, por mes…",
+    "status": "Estado",
+    "statuses": {
+      "draft": "Borrador",
+      "published": "Publicada",
+      "closed": "Cerrada"
+    },
+    "featured": "Destacada",
+    "featuredLabel": "Mostrar como destacada en la portada",
+    "createdAt": "Fecha",
+    "notSet": "Sin dato",
+    "view": "Ver en el sitio",
+    "photos": "Fotos",
+    "photosHelp": "La primera foto es la portada. Se pueden subir varias a la vez.",
+    "addPhotos": "Agregar fotos",
+    "cover": "Portada",
+    "makeCover": "Usar como portada",
+    "moveLeft": "Mover a la izquierda",
+    "moveRight": "Mover a la derecha",
+    "saved": "Publicación guardada.",
+    "createdAddPhotos": "Publicación creada. Ya podés agregar las fotos.",
+    "loadError": "No se pudo cargar la publicación.",
+    "photoError": "No se pudieron actualizar las fotos.",
+    "deleteError": "No se pudo eliminar la publicación."
+  },
+  "adminCategories": {
+    "title": "Rubros",
+    "description": "Rubros del catálogo y las características que se cargan y se filtran en cada uno.",
+    "new": "Nuevo rubro",
+    "edit": "Modificar rubro",
+    "name": "Nombre",
+    "slug": "Identificador en la URL",
+    "slugPlaceholder": "Se genera a partir del nombre",
+    "icon": "Ícono",
+    "order": "Orden",
+    "descriptionLabel": "Descripción",
+    "attributes": "Características",
+    "listings": "Publicaciones",
+    "attributesHelp": "Cada característica es un dato de la publicación. Las marcadas como filtro aparecen en la búsqueda.",
+    "addAttribute": "Agregar característica",
+    "attributeName": "Nombre",
+    "attributeKey": "Clave",
+    "attributeKeyPlaceholder": "Se genera a partir del nombre",
+    "attributeType": "Tipo",
+    "attributeUnit": "Unidad",
+    "attributeOptions": "Opciones",
+    "attributeOptionsPlaceholder": "Separadas por coma",
+    "types": {
+      "text": "Texto",
+      "number": "Número",
+      "boolean": "Sí / No",
+      "select": "Lista"
+    },
+    "isFilter": "Usar como filtro",
+    "showOnCard": "Mostrar en la tarjeta",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "saved": "Rubro guardado.",
+    "deleteError": "No se pudo eliminar el rubro."
+  },
+  "adminInquiries": {
+    "title": "Consultas",
+    "description": "Consultas recibidas desde el formulario del sitio.",
+    "date": "Fecha",
+    "listing": "Publicación",
+    "general": "Consulta general",
+    "status": "Estado",
+    "statuses": {
+      "new": "Nueva",
+      "handled": "Atendida"
+    },
+    "view": "Ver consulta",
+    "markHandled": "Marcar como atendida",
+    "reopen": "Marcar como nueva",
+    "updateError": "No se pudo actualizar la consulta."
+  },
+  "permissions": {
+    "ManageSecurity": "Administrar seguridad (usuarios, roles y permisos)",
+    "ManageListings": "Administrar publicaciones",
+    "ManageCategories": "Administrar rubros",
+    "ManageInquiries": "Administrar consultas"
+  }
+}

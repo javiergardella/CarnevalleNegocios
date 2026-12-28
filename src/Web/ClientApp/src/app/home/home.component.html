@@ -1,0 +1,73 @@
+<section class="hero">
+  <img class="hero-photo" src="assets/site/hero.jpg" alt="" />
+  <div class="public-container hero-inner">
+    <h1>{{ 'home.title' | translate }}</h1>
+    <p>{{ 'home.subtitle' | translate }}</p>
+    <form class="hero-search" role="search" [formGroup]="searchForm" (ngSubmit)="search()">
+      <lucide-icon name="search" [size]="22" [strokeWidth]="2" />
+      <input type="search" formControlName="q" [placeholder]="'home.searchPlaceholder' | translate" [attr.aria-label]="'public.search' | translate" />
+      <button type="submit">{{ 'public.search' | translate }}</button>
+    </form>
+  </div>
+</section>
+
+<section class="public-container category-tiles">
+  @for (category of categories(); track category.id) {
+    <a class="category-tile" [routerLink]="['/publicaciones']" [queryParams]="{ category: category.slug }">
+      @if (categoryImages[category.slug]; as image) {
+        <img [src]="image" alt="" loading="lazy" />
+      } @else {
+        <span class="category-tile-icon"><lucide-icon [name]="category.icon" [size]="72" [strokeWidth]="1.25" /></span>
+      }
+      <span class="category-tile-text">
+        <strong>{{ category.name }}</strong>
+        <span>{{ category.description }}</span>
+        <small>{{ 'home.listingCount' | translate: { count: category.listingCount } }}</small>
+      </span>
+    </a>
+  }
+</section>
+
+<section class="public-container home-section">
+  <div class="section-heading">
+    <h2>{{ 'home.featured' | translate }}</h2>
+  </div>
+  @if (featured(); as listings) {
+    @if (listings.length) {
+      <div class="listing-grid featured">
+        @for (listing of listings; track listing.id) {
+          <app-listing-card [listing]="listing" />
+        }
+      </div>
+    } @else {
+      <p class="muted">{{ 'catalog.noResults' | translate }}</p>
+    }
+  } @else {
+    <p class="muted" aria-busy="true">{{ 'common.loading' | translate }}</p>
+  }
+</section>
+
+<section class="trust">
+  <div class="public-container trust-inner">
+    <div class="trust-text">
+      <app-brand-mark [size]="56" />
+      <h2>{{ 'home.trustTitle' | translate }}</h2>
+      <p>{{ 'home.trustText' | translate }}</p>
+      <p>{{ 'home.trustSell' | translate }}</p>
+    </div>
+    <div class="trust-contact">
+      <a class="trust-phone" [href]="phoneLink">{{ branding.contact.phone }}</a>
+      <ul>
+        <li><lucide-icon name="mail" [size]="18" [strokeWidth]="2" /> <a [href]="'mailto:' + branding.contact.email">{{ branding.contact.email }}</a></li>
+        <li><lucide-icon name="map-pin" [size]="18" [strokeWidth]="2" /> <span>{{ branding.contact.address }}</span></li>
+      </ul>
+      <div class="cta-actions">
+        <a role="button" class="btn-whatsapp" [href]="whatsappLink" target="_blank" rel="noopener">
+          <app-whatsapp-icon [size]="18" />
+          {{ 'home.trustWhatsapp' | translate }}
+        </a>
+        <a role="button" class="secondary" [routerLink]="['/contacto']">{{ 'home.trustForm' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</section>

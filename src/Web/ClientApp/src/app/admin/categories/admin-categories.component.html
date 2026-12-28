@@ -1,0 +1,132 @@
+<div class="page-header">
+  <hgroup>
+    <h1>{{ 'adminCategories.title' | translate }}</h1>
+    <p>{{ 'adminCategories.description' | translate }}</p>
+  </hgroup>
+  <div class="toolbar">
+    <button class="icon-btn" [attr.aria-label]="'adminCategories.new' | translate" [attr.title]="'adminCategories.new' | translate" (click)="showNewDialog()"><lucide-icon name="plus" [size]="20" [strokeWidth]="2" /></button>
+  </div>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="categories()"
+  [actions]="actions"
+  [exportTitle]="'adminCategories.title' | translate"
+  (action)="onAction($event)" />
+
+<dialog #editDialog>
+  <article class="dialog-wide">
+    <header>
+      <h3>{{ (isEditing ? 'adminCategories.edit' : 'adminCategories.new') | translate }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeEditDialog()"></button>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-grid">
+        <div>
+          <label for="name">{{ 'adminCategories.name' | translate }}</label>
+          <input type="text" id="name" formControlName="name" [appInvalid]="form.get('name')" maxlength="80" />
+          <app-field-error [control]="form.get('name')" />
+        </div>
+        <div>
+          <label for="slug">{{ 'adminCategories.slug' | translate }}</label>
+          <input type="text" id="slug" formControlName="slug" [appInvalid]="form.get('slug')" maxlength="80" [placeholder]="'adminCategories.slugPlaceholder' | translate" />
+          <app-field-error [control]="form.get('slug')" />
+        </div>
+        <div>
+          <label for="icon">{{ 'adminCategories.icon' | translate }}</label>
+          <select id="icon" formControlName="icon">
+            @for (icon of icons; track icon) {
+              <option [value]="icon">{{ icon }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label for="sortOrder">{{ 'adminCategories.order' | translate }}</label>
+          <input type="number" id="sortOrder" formControlName="sortOrder" [appInvalid]="form.get('sortOrder')" min="0" step="1" />
+          <app-field-error [control]="form.get('sortOrder')" />
+        </div>
+      </div>
+      <label for="description">{{ 'adminCategories.descriptionLabel' | translate }}</label>
+      <input type="text" id="description" formControlName="description" [appInvalid]="form.get('description')" maxlength="200" />
+      <app-field-error [control]="form.get('description')" />
+
+      <div class="titulo-con-select">
+        <h4>{{ 'adminCategories.attributes' | translate }}</h4>
+        <button type="button" class="icon-btn" [attr.aria-label]="'adminCategories.addAttribute' | translate" [attr.title]="'adminCategories.addAttribute' | translate" (click)="addAttribute()"><lucide-icon name="plus" [size]="20" [strokeWidth]="2" /></button>
+      </div>
+      <p class="muted">{{ 'adminCategories.attributesHelp' | translate }}</p>
+
+      <div class="attribute-editor" formArrayName="attributes">
+        @for (group of attributes.controls; track group; let index = $index) {
+          <fieldset [formGroupName]="index">
+            <div class="attribute-editor-fields">
+              <div>
+                <label [for]="'attribute-name-' + index">{{ 'adminCategories.attributeName' | translate }}</label>
+                <input type="text" [id]="'attribute-name-' + index" formControlName="name" [appInvalid]="group.get('name')" maxlength="60" />
+                <app-field-error [control]="group.get('name')" />
+              </div>
+              <div>
+                <label [for]="'attribute-key-' + index">{{ 'adminCategories.attributeKey' | translate }}</label>
+                <input type="text" [id]="'attribute-key-' + index" formControlName="key" [appInvalid]="group.get('key')" maxlength="60" [placeholder]="'adminCategories.attributeKeyPlaceholder' | translate" />
+                <app-field-error [control]="group.get('key')" />
+              </div>
+              <div>
+                <label [for]="'attribute-type-' + index">{{ 'adminCategories.attributeType' | translate }}</label>
+                <select [id]="'attribute-type-' + index" formControlName="type">
+                  @for (type of attributeTypes; track type) {
+                    <option [value]="type">{{ 'adminCategories.types.' + type | translate }}</option>
+                  }
+                </select>
+              </div>
+              <div>
+                <label [for]="'attribute-unit-' + index">{{ 'adminCategories.attributeUnit' | translate }}</label>
+                <input type="text" [id]="'attribute-unit-' + index" formControlName="unit" maxlength="20" />
+              </div>
+            </div>
+            @if (group.get('type')?.value === 'select') {
+              <label [for]="'attribute-options-' + index">{{ 'adminCategories.attributeOptions' | translate }}</label>
+              <input type="text" [id]="'attribute-options-' + index" formControlName="options" [placeholder]="'adminCategories.attributeOptionsPlaceholder' | translate" />
+            }
+            <div class="attribute-editor-footer">
+              <label class="check">
+                <input type="checkbox" formControlName="isFilter" />
+                {{ 'adminCategories.isFilter' | translate }}
+              </label>
+              <label class="check">
+                <input type="checkbox" formControlName="showOnCard" />
+                {{ 'adminCategories.showOnCard' | translate }}
+              </label>
+              <span class="app-header-spacer"></span>
+              <button type="button" class="icon-btn" [disabled]="index === 0" [attr.title]="'adminCategories.moveUp' | translate" [attr.aria-label]="'adminCategories.moveUp' | translate" (click)="moveAttribute(index, index - 1)"><lucide-icon name="arrow-up" [size]="16" [strokeWidth]="2" /></button>
+              <button type="button" class="icon-btn" [disabled]="index === attributes.length - 1" [attr.title]="'adminCategories.moveDown' | translate" [attr.aria-label]="'adminCategories.moveDown' | translate" (click)="moveAttribute(index, index + 1)"><lucide-icon name="arrow-down" [size]="16" [strokeWidth]="2" /></button>
+              <button type="button" class="icon-btn" [attr.title]="'common.delete' | translate" [attr.aria-label]="'common.delete' | translate" (click)="removeAttribute(index)"><lucide-icon name="trash-2" [size]="16" [strokeWidth]="2" /></button>
+            </div>
+          </fieldset>
+        }
+      </div>
+
+      @for (message of generalErrors(); track message) {
+        <small class="field-error">{{ message }}</small>
+      }
+      <footer>
+        <button type="button" class="secondary" (click)="closeEditDialog()">{{ 'common.cancel' | translate }}</button>
+        <button type="submit">{{ (isEditing ? 'common.update' : 'common.create') | translate }}</button>
+      </footer>
+    </form>
+  </article>
+</dialog>
+
+<dialog #deleteDialog>
+  <article>
+    <header>
+      <h3>{{ 'common.deleteConfirm' | translate: { name: selected()?.name } }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDeleteDialog()"></button>
+    </header>
+    <p>{{ 'common.cannotUndo' | translate }}</p>
+    <footer>
+      <button class="secondary" (click)="closeDeleteDialog()">{{ 'common.cancel' | translate }}</button>
+      <button class="danger" (click)="deleteConfirmed()">{{ 'common.delete' | translate }}</button>
+    </footer>
+  </article>
+</dialog>

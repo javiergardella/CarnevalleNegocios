@@ -1,0 +1,105 @@
+<div class="public-container results">
+  <aside class="results-filters">
+    <form [formGroup]="form" (ngSubmit)="apply()" novalidate>
+      <label for="filter-category">{{ 'catalog.category' | translate }}</label>
+      <select id="filter-category" formControlName="category" (change)="changeCategory()">
+        <option value="">{{ 'catalog.allCategories' | translate }}</option>
+        @for (item of categories(); track item.id) {
+          <option [value]="item.slug">{{ item.name }}</option>
+        }
+      </select>
+
+      <label for="filter-q">{{ 'catalog.keywords' | translate }}</label>
+      <input type="text" id="filter-q" formControlName="q" />
+
+      <label for="filter-location">{{ 'catalog.location' | translate }}</label>
+      <input type="text" id="filter-location" formControlName="location" />
+
+      <label for="filter-min-price">{{ 'catalog.price' | translate }}</label>
+      <div class="range">
+        <input type="number" id="filter-min-price" formControlName="minPrice" min="0" [placeholder]="'common.from' | translate" />
+        <input type="number" formControlName="maxPrice" min="0" [placeholder]="'common.to' | translate" [attr.aria-label]="'common.to' | translate" />
+      </div>
+
+      <div formGroupName="attributes">
+        @for (attribute of filterAttributes(); track attribute.id) {
+          @switch (attribute.type) {
+            @case ('select') {
+              <label [for]="'filter-' + attribute.key">{{ attribute.name }}</label>
+              <select [id]="'filter-' + attribute.key" [formControlName]="attribute.key">
+                <option value="">{{ 'catalog.any' | translate }}</option>
+                @for (option of attribute.options; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            }
+            @case ('number') {
+              <label [for]="'filter-' + attribute.key">
+                {{ attribute.name }}
+                @if (attribute.unit) {
+                  <small>({{ attribute.unit }})</small>
+                }
+              </label>
+              <div class="range">
+                <input type="number" [id]="'filter-' + attribute.key" [formControlName]="attribute.key + '__min'" [placeholder]="'common.from' | translate" />
+                <input type="number" [formControlName]="attribute.key + '__max'" [placeholder]="'common.to' | translate" [attr.aria-label]="'common.to' | translate" />
+              </div>
+            }
+            @case ('boolean') {
+              <label class="check">
+                <input type="checkbox" [formControlName]="attribute.key" />
+                {{ attribute.name }}
+              </label>
+            }
+            @default {
+              <label [for]="'filter-' + attribute.key">{{ attribute.name }}</label>
+              <input type="text" [id]="'filter-' + attribute.key" [formControlName]="attribute.key" />
+            }
+          }
+        }
+      </div>
+
+      <button type="submit">{{ 'catalog.applyFilters' | translate }}</button>
+      <button type="button" class="secondary" (click)="clear()">{{ 'catalog.clearFilters' | translate }}</button>
+    </form>
+  </aside>
+
+  <section class="results-list">
+    <div class="section-heading">
+      <hgroup>
+        <h1>{{ category()?.name ?? ('catalog.allListings' | translate) }}</h1>
+        @if (page(); as result) {
+          <p>
+            {{ 'catalog.resultCount' | translate: { count: result.total } }}
+            @if (query()) {
+              · {{ 'catalog.resultsFor' | translate: { text: query() } }}
+            }
+          </p>
+        }
+      </hgroup>
+      <select class="results-sort" [formControl]="form.controls.sort" (change)="apply()" [attr.aria-label]="'catalog.sort' | translate">
+        @for (sort of sorts; track sort) {
+          <option [value]="sort">{{ 'catalog.sorts.' + sort | translate }}</option>
+        }
+      </select>
+    </div>
+
+    @if (page(); as result) {
+      @if (result.items.length) {
+        <div class="listing-grid">
+          @for (listing of result.items; track listing.id) {
+            <app-listing-card [listing]="listing" />
+          }
+        </div>
+      } @else {
+        <article class="empty-state">
+          <lucide-icon name="search" [size]="36" [strokeWidth]="1.5" />
+          <p>{{ 'catalog.noResults' | translate }}</p>
+          <button type="button" class="secondary" (click)="clear()">{{ 'catalog.clearFilters' | translate }}</button>
+        </article>
+      }
+    } @else {
+      <p class="muted" aria-busy="true">{{ 'common.loading' | translate }}</p>
+    }
+  </section>
+</div>

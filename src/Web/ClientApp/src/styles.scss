@@ -1,0 +1,1078 @@
+@use "sass:map";
+@use "@picocss/pico/scss/index" as * with (
+  $theme-color: "violet",
+  $semantic-root-element: "app-root",
+  $enable-semantic-container: true,
+  $enable-classes: false
+);
+
+// ── Base font size & typography ───────────────────────────────────────────────
+html {
+  font-size: 95%;
+}
+
+:root {
+  --pico-font-family-sans-serif: "Inter", system-ui, sans-serif;
+  --pico-font-family-headings: "Outfit", sans-serif;
+  --pico-font-family-monospace: "JetBrains Mono", monospace;
+  --pico-border-radius: 0.375rem;
+  --pico-line-height: 1.5;
+}
+
+// ── Login / Register centered layout ──────────────────────────────────────────
+.public-main:has(> app-login) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--pico-block-spacing-vertical) * 2) var(--pico-block-spacing-horizontal);
+
+  > app-login {
+    display: contents;
+  }
+
+  > app-login > article {
+    width: 100%;
+    max-width: map.get(map.get($breakpoints, "sm"), "viewport");
+  }
+}
+
+// ── Danger color — more vivid in dark mode ────────────────────────────────────
+[data-theme="dark"] {
+  --pico-del-color: #f05050;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pico-del-color: #f05050;
+  }
+}
+
+// ── Nav separator ─────────────────────────────────────────────────────────────
+.nav-separator {
+  width: 1px;
+  height: 1.2rem;
+  background: var(--pico-muted-border-color);
+  padding: 0;
+  margin-inline: 0.25rem;
+}
+
+// ── Theme toggle ───────────────────────────────────────────────────────────────
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  line-height: 1;
+  color: var(--pico-muted-color);
+  cursor: pointer;
+  --pico-form-element-spacing-vertical: 0;
+  --pico-form-element-spacing-horizontal: 0;
+
+  &:hover {
+    background: none;
+    color: var(--pico-primary);
+  }
+}
+
+// ── Icon buttons ───────────────────────────────────────────────────────────────
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+  line-height: 1;
+  flex-shrink: 0;
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--pico-muted-color);
+  box-shadow: none !important;
+  --pico-form-element-spacing-vertical: 0;
+  --pico-form-element-spacing-horizontal: 0;
+
+  &:hover {
+    color: var(--pico-primary);
+  }
+
+  lucide-icon {
+    display: flex;
+  }
+}
+
+// ── Dialog header/footer ───────────────────────────────────────────────────────
+dialog article header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  > :first-child {
+    margin: 0;
+  }
+
+  > button[rel="prev"] {
+    position: static;
+    margin: 0;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+}
+
+dialog article footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(var(--pico-spacing) * 0.5);
+}
+
+// ── Button variants (not compiled in classless mode — defined manually) ───────
+button.secondary,
+[type="submit"].secondary,
+[type="button"].secondary,
+[role="button"].secondary {
+  --pico-background-color: transparent;
+  --pico-border-color: var(--pico-secondary);
+  --pico-color: var(--pico-secondary);
+
+  &:is(:hover, :active, :focus) {
+    --pico-background-color: color-mix(in srgb, var(--pico-secondary) 10%, transparent);
+    --pico-border-color: var(--pico-secondary-hover);
+    --pico-color: var(--pico-secondary-hover);
+  }
+}
+
+button.danger,
+[type="submit"].danger,
+[type="button"].danger,
+[role="button"].danger {
+  --pico-background-color: transparent;
+  --pico-border-color: var(--pico-del-color);
+  --pico-color: var(--pico-del-color);
+
+  &:is(:hover, :active, :focus) {
+    --pico-background-color: color-mix(in srgb, var(--pico-del-color) 10%, transparent);
+    --pico-border-color: color-mix(in srgb, var(--pico-del-color) 80%, black);
+    --pico-color: color-mix(in srgb, var(--pico-del-color) 80%, black);
+  }
+}
+
+.error {
+  color: var(--pico-del-color);
+}
+
+// ── DataTables ───────────────────────────────────────────────────────────────
+:root[data-theme="dark"] table.dataTable,
+:root:not([data-theme="light"]) table.dataTable {
+  color: inherit;
+}
+
+div.dt-container {
+  margin-block-end: var(--pico-spacing);
+
+  .dt-search input,
+  .dt-length select {
+    margin-bottom: 0;
+    width: auto;
+    display: inline-block;
+  }
+
+  .dt-search input[type="search"] {
+    --dt-input_border: var(--pico-border-width) solid var(--pico-form-element-border-color);
+    --dt-input_background: var(--pico-form-element-background-color);
+    --dt-input_color: var(--pico-form-element-color);
+    --dt-input_border-radius: var(--pico-border-radius);
+    height: auto;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    line-height: var(--pico-line-height);
+    background-image: none;
+    --pico-border-radius: inherit;
+    border-radius: var(--pico-border-radius);
+  }
+
+  table.dataTable {
+    margin-block-end: var(--pico-spacing);
+
+    td.dt-actions {
+      text-align: end;
+      white-space: nowrap;
+      padding-top: 0;
+      padding-bottom: 0;
+      vertical-align: middle;
+
+      .icon-btn {
+        vertical-align: middle;
+        margin: 0;
+      }
+    }
+  }
+}
+
+div.dt-container table.dataTable thead th {
+  [role="button"],
+  span.dt-column-order,
+  span.dt-column-title {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    line-height: inherit;
+    font: inherit;
+    color: inherit;
+  }
+}
+
+div.dt-container {
+  --dt-control_color: var(--pico-color);
+  --dt-paging-button_padding: 0.3rem 0.7rem;
+  --dt-paging-button_border-radius: var(--pico-border-radius);
+  --dt-paging-button_color-disabled: var(--pico-muted-color);
+  --dt-paging-button_background-current: var(--pico-primary-focus);
+  --dt-paging-button_border-current: 1px solid transparent;
+  --dt-paging-button_color-current: var(--pico-color);
+  --dt-paging-button_background-current-hover: var(--pico-primary-focus);
+  --dt-paging-button_border-current-hover: 1px solid transparent;
+  --dt-paging-button_color-current-hover: var(--pico-color);
+  --dt-paging-button_background-hover: var(--pico-muted-border-color);
+  --dt-paging-button_color-hover: var(--pico-color);
+  --dtb-button_background: transparent;
+  --dtb-button_border: 1px solid var(--pico-muted-border-color);
+  --dtb-button_color: var(--pico-muted-color);
+  --dtb-button_background-hover: var(--pico-muted-border-color);
+  --dtb-button_border-hover: 1px solid var(--pico-muted-border-color);
+  --dtb-button_color-hover: var(--pico-color);
+  --dtb-button_background-active: var(--pico-muted-border-color);
+  --dtb-button_border-active: 1px solid var(--pico-muted-border-color);
+  --dtb-button_color-active: var(--pico-color);
+  --dtb-button_background-active-hover: var(--pico-muted-border-color);
+  --dtb-button_border-active-hover: 1px solid var(--pico-muted-border-color);
+  --dtb-button_color-active-hover: var(--pico-color);
+
+  .dt-paging .dt-paging-button {
+    width: auto;
+    font-size: 0.9rem;
+  }
+
+  .dt-buttons .dt-button {
+    width: auto;
+    padding: 0.35rem 0.9rem;
+    margin-inline-start: 0.35rem;
+    font-size: 0.85rem;
+    line-height: var(--pico-line-height);
+    border-radius: var(--pico-border-radius);
+    box-shadow: none;
+  }
+}
+
+div.dt-container table.dataTable thead > tr > th div.dt-column-header {
+  flex-direction: row;
+}
+
+div.dt-container table.dataTable thead > tr > th.dt-type-numeric div.dt-column-header .dt-column-title,
+div.dt-container table.dataTable thead > tr > th.dt-body-right div.dt-column-header .dt-column-title {
+  text-align: start;
+}
+
+div.dt-container {
+  --dt-order-header_outline-hover: none;
+}
+
+// ── App layout: sidebar + shell ───────────────────────────────────────────────
+:root {
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4.25rem;
+  --header-height: 3.75rem;
+}
+
+app-root {
+  display: flex;
+  min-height: 100vh;
+}
+
+app-sidebar {
+  display: contents;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--pico-card-background-color);
+  border-right: 1px solid var(--pico-muted-border-color);
+  transition: width 0.15s ease;
+  overflow: hidden;
+  z-index: 110;
+
+  &.collapsed {
+    width: var(--sidebar-width-collapsed);
+
+    .app-sidebar-label {
+      display: none;
+    }
+
+    .app-sidebar-brand {
+      justify-content: center;
+
+      > a {
+        display: none;
+      }
+    }
+
+    nav a {
+      justify-content: center;
+    }
+  }
+}
+
+.app-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  .app-sidebar-collapse {
+    margin: 0;
+    align-self: center;
+  }
+
+  > a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pico-contrast);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+
+.app-sidebar nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    margin: 0 0 0.25rem;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--pico-border-radius);
+    color: var(--pico-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-inline-start: 3px solid transparent;
+
+    &:hover:not(.active) {
+      background: var(--pico-muted-border-color);
+    }
+
+    &.active {
+      background: var(--pico-primary-focus);
+      border-inline-start-color: var(--pico-primary);
+      color: var(--pico-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.app-sidebar-section {
+  margin-bottom: 1rem;
+
+  > small {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pico-muted-color);
+  }
+}
+
+.app-sidebar-backdrop {
+  display: none;
+}
+
+.app-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header-height);
+  padding-inline: var(--pico-block-spacing-horizontal);
+  background: color-mix(in srgb, var(--pico-background-color) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.app-header-menu {
+  display: none;
+}
+
+.app-header-spacer {
+  flex: 1;
+}
+
+.app-header-user {
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+app-admin-layout {
+  display: contents;
+}
+
+.app-shell > main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: calc(var(--pico-block-spacing-vertical) * 1.5) var(--pico-block-spacing-horizontal);
+}
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.15s ease;
+
+    &.mobile-open {
+      transform: translateX(0);
+    }
+
+    &.collapsed {
+      width: var(--sidebar-width);
+
+      .app-sidebar-label,
+      .app-sidebar-brand > a {
+        display: flex;
+      }
+    }
+
+    .app-sidebar-collapse {
+      display: none;
+    }
+  }
+
+  .app-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 105;
+  }
+
+  .app-header-menu {
+    display: inline-flex;
+  }
+}
+
+// ── Bomberos ──────────────────────────────────────────────────────────────────
+dialog article.dialog-wide {
+  max-width: 60rem;
+  width: 100%;
+}
+
+.importes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 1rem;
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-sidebar-logo {
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+// ── Forms ─────────────────────────────────────────────────────────────────────
+small.field-error {
+  display: block;
+  margin-top: calc(var(--pico-spacing) * -0.75);
+  margin-bottom: var(--pico-spacing);
+  color: var(--pico-del-color);
+}
+
+dialog article form > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--pico-spacing) * 0.5);
+  margin-top: var(--pico-spacing);
+  padding: 0;
+  background: transparent;
+  border: none;
+
+  button,
+  button[type] {
+    width: auto;
+    margin-bottom: 0;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: 0.5rem;
+
+  .icon-btn {
+    position: relative;
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.4;
+  }
+
+  .badge {
+    position: absolute;
+    top: -0.2rem;
+    right: -0.35rem;
+    min-width: 1.1rem;
+    padding: 0 0.3rem;
+    border-radius: 1rem;
+    background: var(--pico-primary-background);
+    color: var(--pico-primary-inverse);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.1rem;
+    text-align: center;
+  }
+
+  button {
+    width: auto;
+    margin-bottom: 0;
+  }
+}
+
+.form-grid label.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+div.dt-container table.dataTable thead > tr.dt-column-filters > th {
+  padding: 0.25rem 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  input[type="search"] {
+    --pico-border-radius: inherit;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    padding-inline-start: 0.6rem;
+    height: auto;
+    font-size: 0.85rem;
+    background-image: none;
+  }
+}
+
+
+
+@media (max-width: 767px) {
+  div.dt-container {
+    .dt-layout-row:not(.dt-layout-table) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .dt-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .dt-search {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      input[type="search"] {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  }
+}
+
+:root {
+  --dt_background-selected: 117, 64, 191;
+  --dt_color-selected: 255, 255, 255;
+  --dt_link_color-selected: 255, 255, 255;
+  --dt-row_background-selected: var(--dt_background-selected);
+  --dt-row-text_color-selected: var(--dt_color-selected);
+  --dt-row-link_color-selected: var(--dt_link_color-selected);
+}
+
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --dt_background-selected: 155, 110, 233;
+    --dt_color-selected: 24, 24, 32;
+    --dt_link_color-selected: 24, 24, 32;
+  }
+}
+
+:root[data-theme="dark"] {
+  --dt_background-selected: 155, 110, 233;
+  --dt_color-selected: 24, 24, 32;
+  --dt_link_color-selected: 24, 24, 32;
+}
+
+div.dt-container div.dt-layout-table {
+  overflow-x: auto;
+}
+
+.app-header-menu {
+  margin: 0;
+  align-self: center;
+}
+
+// Selected rows: soft tint at rest, solid primary on hover
+div.dt-container table.dataTable > tbody > tr.selected > *,
+div.dt-container table.dataTable.display > tbody > tr.selected > *,
+div.dt-container table.dataTable.stripe > tbody > tr.odd.selected > *,
+div.dt-container table.dataTable.display > tbody > tr.odd.selected > *,
+div.dt-container table.dataTable.order-column > tbody > tr.selected > .sorting_1,
+div.dt-container table.dataTable.order-column > tbody > tr.selected > .sorting_2,
+div.dt-container table.dataTable.order-column > tbody > tr.selected > .sorting_3,
+div.dt-container table.dataTable.display > tbody > tr.selected > .sorting_1,
+div.dt-container table.dataTable.display > tbody > tr.selected > .sorting_2,
+div.dt-container table.dataTable.display > tbody > tr.selected > .sorting_3,
+div.dt-container table.dataTable.display > tbody > tr.odd.selected > .sorting_1,
+div.dt-container table.dataTable.display > tbody > tr.odd.selected > .sorting_2,
+div.dt-container table.dataTable.display > tbody > tr.odd.selected > .sorting_3 {
+  box-shadow: inset 0 0 0 9999px var(--pico-primary-focus) !important;
+  color: inherit !important;
+}
+
+div.dt-container table.dataTable.hover > tbody > tr.selected:hover > *,
+div.dt-container table.dataTable.display > tbody > tr.selected:hover > *,
+div.dt-container table.dataTable.hover > tbody > tr.selected:hover > .sorting_1,
+div.dt-container table.dataTable.hover > tbody > tr.selected:hover > .sorting_2,
+div.dt-container table.dataTable.hover > tbody > tr.selected:hover > .sorting_3,
+div.dt-container table.dataTable.display > tbody > tr.selected:hover > .sorting_1,
+div.dt-container table.dataTable.display > tbody > tr.selected:hover > .sorting_2,
+div.dt-container table.dataTable.display > tbody > tr.selected:hover > .sorting_3 {
+  box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.14), inset 0 0 0 9999px var(--pico-primary-focus) !important;
+  color: inherit !important;
+}
+
+div.dt-container table.dataTable > tbody > tr.selected a {
+  color: inherit;
+}
+
+// Hovered rows: same soft grey as the sidebar
+div.dt-container table.dataTable.hover > tbody > tr:not(.selected):hover > *,
+div.dt-container table.dataTable.display > tbody > tr:not(.selected):hover > *,
+div.dt-container table.dataTable.hover > tbody > tr:not(.selected):hover > .sorting_1,
+div.dt-container table.dataTable.hover > tbody > tr:not(.selected):hover > .sorting_2,
+div.dt-container table.dataTable.hover > tbody > tr:not(.selected):hover > .sorting_3,
+div.dt-container table.dataTable.display > tbody > tr:not(.selected):hover > .sorting_1,
+div.dt-container table.dataTable.display > tbody > tr:not(.selected):hover > .sorting_2,
+div.dt-container table.dataTable.display > tbody > tr:not(.selected):hover > .sorting_3 {
+  box-shadow: inset 0 0 0 9999px var(--pico-muted-border-color) !important;
+}
+
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: var(--pico-spacing);
+
+  hgroup {
+    margin-bottom: 0;
+  }
+}
+
+div.dt-container .dt-layout-row:not(.dt-layout-table) {
+  align-items: center;
+
+  .dt-search {
+    display: flex;
+    align-items: center;
+
+    input[type="search"] {
+      min-width: 18rem;
+    }
+  }
+}
+
+.dt-row-menu {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  > summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::after {
+      display: none;
+    }
+
+    &::-webkit-details-marker,
+    &::marker {
+      display: none;
+      content: "";
+    }
+  }
+
+  > ul {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    min-width: 14rem;
+    margin: 0.25rem 0 0;
+    padding: 0.35rem 0;
+    list-style: none;
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    box-shadow: var(--pico-card-box-shadow);
+    text-align: left;
+
+    li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button {
+      width: 100%;
+      margin: 0;
+      padding: 0.45rem 1rem;
+      text-align: left;
+      background: transparent !important;
+      border: 0;
+      border-radius: 0;
+      color: var(--pico-color);
+      box-shadow: none !important;
+      font-size: 0.9rem;
+      font-weight: normal;
+
+      &:hover {
+        background: var(--pico-muted-border-color) !important;
+      }
+    }
+  }
+
+  .dt-row-menu-divider {
+    height: 1px;
+    margin: 0.3rem 0;
+    background: var(--pico-muted-border-color);
+  }
+}
+
+div.dt-container .dt-layout-table.dt-menu-open {
+  overflow: visible;
+}
+
+div.dt-container table.dataTable td.dt-actions .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: var(--pico-card-background-color);
+  border-left: 4px solid var(--pico-muted-border-color);
+  box-shadow: var(--pico-card-box-shadow);
+
+  .icon-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &.toast-success {
+    border-left-color: var(--pico-ins-color);
+  }
+
+  &.toast-danger {
+    border-left-color: var(--pico-del-color);
+  }
+
+  &.toast-warning {
+    border-left-color: #e0a800;
+  }
+}
+
+.year-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: var(--pico-spacing);
+
+  button {
+    width: auto;
+    margin: 0;
+  }
+}
+
+button.outline {
+  --pico-background-color: transparent;
+  --pico-border-color: var(--pico-primary);
+  --pico-color: var(--pico-primary);
+
+  &:hover,
+  &:focus {
+    --pico-background-color: var(--pico-primary-focus);
+  }
+}
+
+
+.titulo-con-select {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: var(--pico-spacing);
+
+  h4 {
+    margin: 0;
+  }
+
+  select {
+    width: auto;
+    margin: 0;
+  }
+}
+
+.volver {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: var(--pico-spacing) 0;
+  padding: var(--pico-spacing) 0;
+  border-top: 1px solid var(--pico-muted-border-color);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  button {
+    width: auto;
+    margin: 0;
+  }
+}
+
+.badge-estado {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--pico-border-radius);
+  font-size: 0.8rem;
+  color: #fff;
+  background: #6c757d;
+
+  &.estado-1 { background: #ffc107; color: #000; }
+  &.estado-2 { background: #198754; }
+  &.estado-3 { background: #0d6efd; }
+  &.estado-5 { background: #6c757d; }
+  &.estado-6 { background: #0dcaf0; color: #000; }
+}
+
+
+
+table.access-control {
+  td, th {
+    text-align: center;
+  }
+
+  td:first-child, th:first-child {
+    text-align: left;
+  }
+
+  input[type="checkbox"] {
+    margin: 0;
+  }
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--pico-primary-focus);
+  color: var(--pico-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker,
+  &::marker,
+  &::after {
+    display: none;
+    content: "";
+  }
+
+  &:hover {
+    background: var(--pico-primary);
+    color: var(--pico-primary-inverse);
+  }
+}
+
+.menu-dropdown {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  > ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 200;
+    min-width: 13rem;
+    margin: 0;
+    padding: 0.35rem 0;
+    list-style: none;
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    box-shadow: var(--pico-card-box-shadow);
+    text-align: left;
+
+    li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin: 0;
+      padding: 0.45rem 1rem;
+      text-align: left;
+      background: transparent !important;
+      border: 0;
+      border-radius: 0;
+      color: var(--pico-color);
+      box-shadow: none !important;
+      font-size: 0.9rem;
+      font-weight: normal;
+
+      &:hover {
+        background: var(--pico-muted-border-color) !important;
+      }
+
+      &.active {
+        color: var(--pico-primary);
+      }
+    }
+  }
+
+  .menu-dropdown-heading {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    color: var(--pico-muted-color);
+    white-space: nowrap;
+  }
+
+  .menu-dropdown-label {
+    padding: 0.35rem 1rem 0.1rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pico-muted-color);
+  }
+
+  .menu-dropdown-divider {
+    height: 1px;
+    margin: 0.3rem 0;
+    background: var(--pico-muted-border-color);
+  }
+}
+
+.app-header > .menu-dropdown {
+  margin-inline-end: 1.5rem;
+}
+
+.menu-dropdown > summary,
+.menu-dropdown[open] > summary {
+  margin: 0;
+  padding: 0;
+}

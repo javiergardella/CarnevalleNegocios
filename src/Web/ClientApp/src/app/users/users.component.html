@@ -1,0 +1,117 @@
+<div class="page-header">
+  <hgroup>
+    <h1>{{ 'users.title' | translate }}</h1>
+    <p>{{ 'users.description' | translate }}</p>
+  </hgroup>
+  <div class="toolbar">
+    <button class="icon-btn" [attr.aria-label]="'users.new' | translate" [attr.title]="'users.new' | translate" (click)="showNewUserDialog()"><lucide-icon name="plus" [size]="20" [strokeWidth]="2" /></button>
+  </div>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="users()"
+  [actions]="actions"
+  [exportTitle]="'users.title' | translate"
+  (action)="onAction($event)" />
+
+<dialog #newUserDialog>
+  <article>
+    @if (newUserOpen()) {
+    <header>
+      <h3>{{ 'users.new' | translate }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDialogs()"></button>
+    </header>
+    <form [formGroup]="newUserForm" (ngSubmit)="createUser()" novalidate>
+      <label for="email">{{ 'users.email' | translate }}</label>
+      <input type="email" id="email" formControlName="email" [appInvalid]="newUserForm.get('email')" autocomplete="off" placeholder="user@example.com" maxlength="256" />
+      <app-field-error [control]="newUserForm.get('email')" />
+      <label for="password">{{ 'users.initialPassword' | translate }}</label>
+      <input type="password" id="password" formControlName="password" [appInvalid]="newUserForm.get('password')" autocomplete="new-password" />
+      <app-field-error [control]="newUserForm.get('password')" />
+      <fieldset>
+        <legend>{{ 'users.roles' | translate }}</legend>
+        @for (role of availableRoles(); track role) {
+          <label>
+            <input type="checkbox" [checked]="hasRole(newUserRoles, role)"
+              (change)="newUserRoles = toggleRole(newUserRoles, role, $any($event.target).checked)" />
+            {{ role }}
+          </label>
+        }
+      </fieldset>
+      @for (message of generalErrors(); track message) {
+        <small class="field-error">{{ message }}</small>
+      }
+      <footer>
+        <button type="button" class="secondary" (click)="closeDialogs()">{{ 'common.cancel' | translate }}</button>
+        <button type="submit">{{ 'common.create' | translate }}</button>
+      </footer>
+    </form>
+    }
+  </article>
+</dialog>
+
+<dialog #rolesDialog>
+  <article>
+    <header>
+      <h3>{{ 'users.rolesFor' | translate: { name: selected()?.userName } }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDialogs()"></button>
+    </header>
+    <fieldset>
+      @for (role of availableRoles(); track role) {
+        <label>
+          <input type="checkbox" [checked]="hasRole(rolesEditor, role)"
+            (change)="rolesEditor = toggleRole(rolesEditor, role, $any($event.target).checked)" />
+          {{ role }}
+        </label>
+      }
+    </fieldset>
+    @for (message of generalErrors(); track message) {
+      <small class="field-error">{{ message }}</small>
+    }
+    <footer>
+      <button class="secondary" (click)="closeDialogs()">{{ 'common.cancel' | translate }}</button>
+      <button (click)="saveRoles()">{{ 'common.update' | translate }}</button>
+    </footer>
+  </article>
+</dialog>
+
+<dialog #passwordDialog>
+  <article>
+    @if (passwordOpen()) {
+    <header>
+      <h3>{{ 'users.resetPasswordFor' | translate: { name: selected()?.userName } }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDialogs()"></button>
+    </header>
+    <form [formGroup]="passwordForm" (ngSubmit)="resetPassword()" novalidate>
+      <label for="newPassword">{{ 'users.newPassword' | translate }}</label>
+      <input type="password" id="newPassword" formControlName="newPassword" [appInvalid]="passwordForm.get('newPassword')" autocomplete="new-password" />
+      <app-field-error [control]="passwordForm.get('newPassword')" />
+      @for (message of generalErrors(); track message) {
+        <small class="field-error">{{ message }}</small>
+      }
+      <footer>
+        <button type="button" class="secondary" (click)="closeDialogs()">{{ 'common.cancel' | translate }}</button>
+        <button type="submit">{{ 'users.reset' | translate }}</button>
+      </footer>
+    </form>
+    }
+  </article>
+</dialog>
+
+<dialog #enabledDialog>
+  <article>
+    <header>
+      <h3>{{ (selected()?.isEnabled ? 'users.disableQuestion' : 'users.enableQuestion') | translate: { name: selected()?.userName } }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDialogs()"></button>
+    </header>
+    <p>{{ (selected()?.isEnabled ? 'users.disableWarning' : 'users.enableInfo') | translate }}</p>
+    @for (message of generalErrors(); track message) {
+      <small class="field-error">{{ message }}</small>
+    }
+    <footer>
+      <button class="secondary" (click)="closeDialogs()">{{ 'common.cancel' | translate }}</button>
+      <button [class.danger]="selected()?.isEnabled" (click)="setEnabled()">{{ (selected()?.isEnabled ? 'users.disable' : 'users.enable') | translate }}</button>
+    </footer>
+  </article>
+</dialog>

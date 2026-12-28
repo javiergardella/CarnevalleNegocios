@@ -1,0 +1,59 @@
+<div class="page-header">
+  <hgroup>
+    <h1>{{ 'adminInquiries.title' | translate }}</h1>
+    <p>{{ 'adminInquiries.description' | translate }}</p>
+  </hgroup>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="inquiries()"
+  [actions]="actions"
+  [options]="tableOptions"
+  [exportTitle]="'adminInquiries.title' | translate"
+  (action)="onAction($event)" />
+
+<dialog #viewDialog>
+  <article>
+    <header>
+      <h3>{{ selected()?.name }}</h3>
+      <button rel="prev" [attr.aria-label]="'common.close' | translate" (click)="closeDialog()"></button>
+    </header>
+    @if (selected(); as inquiry) {
+      <dl class="attribute-list single">
+        <div>
+          <dt>{{ 'adminInquiries.date' | translate }}</dt>
+          <dd>{{ formatDate(inquiry.createdAt) }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'adminInquiries.listing' | translate }}</dt>
+          <dd>{{ inquiry.listingTitle ?? ('adminInquiries.general' | translate) }}</dd>
+        </div>
+        @if (inquiry.phone) {
+          <div>
+            <dt>{{ 'inquiry.phone' | translate }}</dt>
+            <dd>
+              <a [href]="phoneLink(inquiry.phone)">{{ inquiry.phone }}</a>
+              · <a [href]="whatsappLink(inquiry.phone)" target="_blank" rel="noopener">{{ 'public.whatsapp' | translate }}</a>
+            </dd>
+          </div>
+        }
+        @if (inquiry.email) {
+          <div>
+            <dt>{{ 'inquiry.email' | translate }}</dt>
+            <dd><a [href]="'mailto:' + inquiry.email">{{ inquiry.email }}</a></dd>
+          </div>
+        }
+        <div>
+          <dt>{{ 'adminInquiries.status' | translate }}</dt>
+          <dd>{{ 'adminInquiries.statuses.' + inquiry.status | translate }}</dd>
+        </div>
+      </dl>
+      <p class="detail-description">{{ inquiry.message }}</p>
+      <footer>
+        <button class="secondary" (click)="closeDialog()">{{ 'common.close' | translate }}</button>
+        <button (click)="toggleSelected()">{{ (inquiry.status === 'new' ? 'adminInquiries.markHandled' : 'adminInquiries.reopen') | translate }}</button>
+      </footer>
+    }
+  </article>
+</dialog>

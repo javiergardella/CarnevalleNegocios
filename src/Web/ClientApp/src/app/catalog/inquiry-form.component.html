@@ -1,0 +1,18 @@
+<form class="inquiry-form" [formGroup]="form" (ngSubmit)="send()" novalidate>
+  <label for="name">{{ 'inquiry.name' | translate }}</label>
+  <input type="text" id="name" formControlName="name" [appInvalid]="form.get('name')" autocomplete="name" maxlength="100" />
+  <app-field-error [control]="form.get('name')" />
+  <label for="phone">{{ 'inquiry.phone' | translate }}</label>
+  <input type="tel" id="phone" formControlName="phone" [appInvalid]="form.get('phone')" autocomplete="tel" maxlength="40" />
+  <app-field-error [control]="form.get('phone')" />
+  <label for="email">{{ 'inquiry.email' | translate }}</label>
+  <input type="email" id="email" formControlName="email" [appInvalid]="form.get('email')" autocomplete="email" maxlength="256" />
+  <app-field-error [control]="form.get('email')" />
+  <label for="message">{{ 'inquiry.message' | translate }}</label>
+  <textarea id="message" formControlName="message" [appInvalid]="form.get('message')" rows="4" maxlength="2000"></textarea>
+  <app-field-error [control]="form.get('message')" />
+  @for (message of generalErrors(); track message) {
+    <small class="field-error">{{ message }}</small>
+  }
+  <button type="submit" [disabled]="sending()" [attr.aria-busy]="sending() ? true : null">{{ 'inquiry.send' | translate }}</button>
+</form>

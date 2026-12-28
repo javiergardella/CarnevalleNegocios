@@ -1,0 +1,298 @@
+{
+  "layout": {
+    "openMenu": "Open menu",
+    "collapseMenu": "Collapse menu",
+    "expandMenu": "Expand menu",
+    "account": "Account",
+    "language": "Language",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "viewSite": "View site"
+  },
+  "sections": {
+    "general": "General",
+    "security": "Security",
+    "catalog": "Catalog"
+  },
+  "modules": {
+    "roles": "Roles",
+    "users": "Users",
+    "accessControl": "Access control",
+    "listings": "Listings",
+    "categories": "Categories",
+    "inquiries": "Inquiries"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "create": "Create",
+    "update": "Update",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading…",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "deleteConfirm": "Delete \"{{name}}\"?",
+    "cannotUndo": "This action cannot be undone.",
+    "selectYear": "Select the year",
+    "from": "From",
+    "to": "To"
+  },
+  "home": {
+    "title": "Farmland, livestock and machinery, dealt with directly.",
+    "subtitle": "Browse Daniel Carnevalle's listings and ask by WhatsApp or phone.",
+    "searchPlaceholder": "What are you looking for? Farmland, calves, pickup…",
+    "listingCount": "{{count}} listings",
+    "featured": "Featured listings",
+    "viewAll": "View all listings",
+    "trustTitle": "Daki is behind every listing.",
+    "trustText": "Daniel Carnevalle answers every inquiry himself. Call or write to him: he tells you what a photo cannot show and arranges the visit.",
+    "trustSell": "Have something to sell? He lists it too.",
+    "trustWhatsapp": "Write on WhatsApp",
+    "trustForm": "Leave an inquiry"
+  },
+  "roles": {
+    "title": "Roles",
+    "description": "Roles and the permissions they grant. Changes apply the next time a user logs in.",
+    "new": "New Role",
+    "edit": "Edit Role",
+    "name": "Name",
+    "namePlaceholder": "Role name…",
+    "permissions": "Permissions",
+    "system": "(system)",
+    "deleteError": "Unable to delete the role.",
+    "allPermissions": "All"
+  },
+  "users": {
+    "title": "Users",
+    "description": "Registered users and their roles. Changes apply the next time the user logs in.",
+    "new": "New User",
+    "user": "User",
+    "email": "Email",
+    "initialPassword": "Initial password",
+    "roles": "Roles",
+    "rolesFor": "Roles for {{name}}",
+    "editRoles": "Edit roles",
+    "resetPassword": "Reset password",
+    "resetPasswordFor": "Reset password for {{name}}",
+    "newPassword": "New password",
+    "reset": "Reset",
+    "disable": "Disable",
+    "enable": "Enable",
+    "disableQuestion": "Disable {{name}}?",
+    "enableQuestion": "Enable {{name}}?",
+    "disableWarning": "The user will not be able to log in and any open session will be closed.",
+    "enableInfo": "The user will be able to log in again.",
+    "disabled": "(disabled)",
+    "updateError": "Unable to update the user."
+  },
+  "accessControl": {
+    "title": "Access control",
+    "description": "Permissions of each role. Changes apply the next time a user logs in.",
+    "permission": "Permission",
+    "loadError": "Could not load the roles.",
+    "updateError": "Could not update the role."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "logIn": "Log in",
+    "invalid": "Invalid email or password."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "maxlength": "Maximum length is {{requiredLength}} characters.",
+    "minlength": "Minimum length is {{requiredLength}} characters.",
+    "min": "Minimum value is {{min}}.",
+    "max": "Maximum value is {{max}}.",
+    "email": "Enter a valid email address.",
+    "pattern": "The value has an invalid format."
+  },
+  "dataTable": {
+    "search": "",
+    "searchPlaceholder": "Search…",
+    "lengthMenu": "Show _MENU_ entries",
+    "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+    "infoEmpty": "Showing 0 to 0 of 0 entries",
+    "infoFiltered": "(filtered from _MAX_ total entries)",
+    "zeroRecords": "No matching records found",
+    "emptyTable": "No data available in table",
+    "paginate": {
+      "first": "First",
+      "last": "Last",
+      "next": "Next",
+      "previous": "Previous"
+    },
+    "select": {
+      "rows": {
+        "0": "",
+        "1": "1 row selected",
+        "_": "%d rows selected"
+      }
+    },
+    "buttons": {
+      "copy": "Copy",
+      "excel": "Excel",
+      "pdf": "PDF",
+      "print": "Print"
+    }
+  },
+  "public": {
+    "listings": "Listings",
+    "home": "Home",
+    "search": "Search",
+    "searchPlaceholder": "Search listings…",
+    "contact": "Contact",
+    "categories": "Categories",
+    "administration": "Administration",
+    "tagline": "Properties, livestock, vehicles and machinery.",
+    "whatsapp": "WhatsApp",
+    "whatsappGreeting": "Hello, I would like to make an inquiry."
+  },
+  "catalog": {
+    "category": "Category",
+    "allCategories": "All categories",
+    "allListings": "All listings",
+    "keywords": "Keywords",
+    "location": "Location",
+    "price": "Price",
+    "priceOnRequest": "Price on request",
+    "any": "Any",
+    "applyFilters": "Apply filters",
+    "clearFilters": "Clear filters",
+    "resultCount": "{{count}} listings",
+    "resultsFor": "results for \"{{text}}\"",
+    "noResults": "There are no listings to show.",
+    "sort": "Sort",
+    "sorts": {
+      "newest": "Newest",
+      "priceAsc": "Lowest price",
+      "priceDesc": "Highest price"
+    }
+  },
+  "listing": {
+    "breadcrumb": "Breadcrumb",
+    "details": "Details",
+    "description": "Description",
+    "share": "Share",
+    "linkCopied": "Link copied.",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photo": "Photo {{number}}",
+    "askByWhatsapp": "Ask by WhatsApp",
+    "leaveInquiry": "Leave us your inquiry",
+    "inquiryMessage": "Hello, I would like more information about \"{{title}}\".",
+    "notFound": "The listing does not exist or is no longer available."
+  },
+  "inquiry": {
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send inquiry",
+    "sent": "We received your inquiry. We will contact you shortly.",
+    "contactRequired": "Enter a phone number or an email so we can reply."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Write to us by WhatsApp, call us or leave your inquiry.",
+    "formTitle": "Leave us your inquiry"
+  },
+  "adminListings": {
+    "title": "Listings",
+    "description": "Create and edit listings, their photos and their status.",
+    "new": "New listing",
+    "edit": "Edit listing",
+    "titleLabel": "Title",
+    "chooseCategory": "Choose a category…",
+    "currency": "Currency",
+    "priceNote": "Price note",
+    "priceNotePlaceholder": "per head, per kilo, per month…",
+    "status": "Status",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "closed": "Closed"
+    },
+    "featured": "Featured",
+    "featuredLabel": "Show as featured on the home page",
+    "createdAt": "Date",
+    "notSet": "Not set",
+    "view": "View on site",
+    "photos": "Photos",
+    "photosHelp": "The first photo is the cover. Several can be uploaded at once.",
+    "addPhotos": "Add photos",
+    "cover": "Cover",
+    "makeCover": "Use as cover",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "saved": "Listing saved.",
+    "createdAddPhotos": "Listing created. You can now add the photos.",
+    "loadError": "Could not load the listing.",
+    "photoError": "Could not update the photos.",
+    "deleteError": "Could not delete the listing."
+  },
+  "adminCategories": {
+    "title": "Categories",
+    "description": "Catalog categories and the attributes entered and filtered in each one.",
+    "new": "New category",
+    "edit": "Edit category",
+    "name": "Name",
+    "slug": "URL identifier",
+    "slugPlaceholder": "Generated from the name",
+    "icon": "Icon",
+    "order": "Order",
+    "descriptionLabel": "Description",
+    "attributes": "Attributes",
+    "listings": "Listings",
+    "attributesHelp": "Each attribute is a piece of data of the listing. Those marked as filter appear in the search.",
+    "addAttribute": "Add attribute",
+    "attributeName": "Name",
+    "attributeKey": "Key",
+    "attributeKeyPlaceholder": "Generated from the name",
+    "attributeType": "Type",
+    "attributeUnit": "Unit",
+    "attributeOptions": "Options",
+    "attributeOptionsPlaceholder": "Comma separated",
+    "types": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Yes / No",
+      "select": "List"
+    },
+    "isFilter": "Use as filter",
+    "showOnCard": "Show on card",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "saved": "Category saved.",
+    "deleteError": "Could not delete the category."
+  },
+  "adminInquiries": {
+    "title": "Inquiries",
+    "description": "Inquiries received from the site form.",
+    "date": "Date",
+    "listing": "Listing",
+    "general": "General inquiry",
+    "status": "Status",
+    "statuses": {
+      "new": "New",
+      "handled": "Handled"
+    },
+    "view": "View inquiry",
+    "markHandled": "Mark as handled",
+    "reopen": "Mark as new",
+    "updateError": "Could not update the inquiry."
+  },
+  "permissions": {
+    "ManageSecurity": "Manage security (users, roles and permissions)",
+    "ManageListings": "Manage listings",
+    "ManageCategories": "Manage categories",
+    "ManageInquiries": "Manage inquiries"
+  }
+}

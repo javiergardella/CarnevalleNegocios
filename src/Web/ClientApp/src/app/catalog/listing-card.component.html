@@ -1,0 +1,34 @@
+<article class="listing-card">
+  <a class="listing-card-media" [routerLink]="link" [attr.aria-label]="listing.title">
+    @if (listing.coverUrl) {
+      <img [src]="listing.coverUrl" [alt]="listing.title" loading="lazy" />
+    } @else {
+      <span class="listing-card-empty"><lucide-icon name="image" [size]="40" [strokeWidth]="1.5" /></span>
+    }
+    <span class="listing-badge">{{ listing.categoryName }}</span>
+  </a>
+  <div class="listing-card-body">
+    <h3><a [routerLink]="link">{{ listing.title }}</a></h3>
+    <p class="listing-location">
+      <lucide-icon name="map-pin" [size]="15" [strokeWidth]="2" />
+      <span>{{ listing.location }}</span>
+    </p>
+    @if (listing.highlights.length) {
+      <ul class="listing-highlights">
+        @for (highlight of listing.highlights; track highlight.attributeId) {
+          <li><app-attribute-value [attribute]="highlight" /></li>
+        }
+      </ul>
+    }
+    <p class="listing-price">
+      @if (listing | price; as price) {
+        <strong>{{ price }}</strong>
+        @if (listing.priceNote) {
+          <small>{{ listing.priceNote }}</small>
+        }
+      } @else {
+        <strong>{{ 'catalog.priceOnRequest' | translate }}</strong>
+      }
+    </p>
+  </div>
+</article>

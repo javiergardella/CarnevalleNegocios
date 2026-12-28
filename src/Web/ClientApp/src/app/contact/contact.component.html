@@ -1,0 +1,26 @@
+<div class="public-container contact">
+  <hgroup>
+    <h1>{{ 'contact.title' | translate }}</h1>
+    <p>{{ 'contact.intro' | translate }}</p>
+  </hgroup>
+
+  <div class="contact-layout">
+    <article class="contact-box">
+      <h3>{{ branding.name }}</h3>
+      <ul class="contact-list">
+        <li><lucide-icon name="phone" [size]="18" [strokeWidth]="2" /> <a [href]="phoneLink">{{ branding.contact.phone }}</a></li>
+        <li><lucide-icon name="mail" [size]="18" [strokeWidth]="2" /> <a [href]="'mailto:' + branding.contact.email">{{ branding.contact.email }}</a></li>
+        <li><lucide-icon name="map-pin" [size]="18" [strokeWidth]="2" /> <span>{{ branding.contact.address }}</span></li>
+      </ul>
+      <a role="button" class="btn-whatsapp" [href]="whatsappLink" target="_blank" rel="noopener">
+        <app-whatsapp-icon [size]="18" />
+        {{ 'public.whatsapp' | translate }}
+      </a>
+    </article>
+
+    <article class="contact-box">
+      <h3>{{ 'contact.formTitle' | translate }}</h3>
+      <app-inquiry-form />
+    </article>
+  </div>
+</div>
